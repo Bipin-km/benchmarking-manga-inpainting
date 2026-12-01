@@ -54,7 +54,7 @@ from mangainpaint.losses import (charbonnier, make_ring, make_ink_weight_map,
                            regional_stats_loss, ring_consistency_loss, patch_match_loss,
                            d_hinge, g_hinge, lazy_r1_penalty)
 from mangainpaint.metrics import (hole_psnr, hole_ssim, hole_grad_l1, hole_edge_f1,
-                            hole_ink_frac, bucket_by_ink, selection_score, denorm)
+                            hole_ink_frac, bucket_by_ink, selection_score)
 from mangainpaint.viz import visualize, plot_history
 
 

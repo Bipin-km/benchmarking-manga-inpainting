@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mangainpaint"
 version = "0.1.0"
-description = "Transfer, distillation and benchmark design for small-data manga inpainting"
+description = "Native-resolution benchmark and baselines for manga inpainting"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -20,10 +20,20 @@ dependencies = [
   "tqdm>=4.65",
   "omegaconf>=2.3",
   "lpips>=0.1.4",
+  "scipy>=1.10",
+  # needed by LaMa's `saicinpainting` modules (external/lama)
+  "kornia>=0.7",
+  "pytorch-lightning>=2.0",
+  "pyyaml>=6.0",
 ]
 
 [project.optional-dependencies]
 diffusion = ["diffusers>=0.27", "transformers>=4.38", "accelerate>=0.27"]
+# only for training with the Manga109 text-box segmentation (dataset.py)
+seg = ["pycocotools>=2.0"]
+
+# Exact versions used for the paper: requirements-eval.txt and
+# requirements-diffusion.txt.
 
 # NOTE: `saicinpainting` is a hard dependency of the teacher, the student
 # family and DistillLoss, but it is not published on PyPI. It is loaded from

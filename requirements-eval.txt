@@ -1,0 +1,19 @@
+# Exact environment used for every evaluation number in the paper except the
+# diffusion models (Python 3.14.10, CUDA 12.6, one RTX 3050 laptop GPU).
+# Training ran on Kaggle (2x T4) with the then-current Kaggle image.
+torch==2.12.1
+torchvision==0.27.1
+numpy==2.4.4
+opencv-python-headless==4.13.0.92
+scikit-image==0.26.0
+scipy==1.18.0
+pillow==12.2.0
+pandas==3.0.2
+matplotlib==3.11.0
+tqdm==4.68.3
+omegaconf==2.3.1
+lpips==0.1.4
+kornia==0.8.3
+pytorch-lightning==2.6.5
+PyYAML==6.0.3
+pycocotools==2.0.11

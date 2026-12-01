@@ -24,10 +24,8 @@ def unwrap(m): return m.module if hasattr(m, 'module') else m
 
 def call_g(G, inp, batch, device):
     """Calls G(inp), or G(inp, category) for generators that opt in via a
-    `wants_category = True` class attribute (currently only
-    `model_lcg.MangaFillNetLCG`) -- keeps every other generator's plain
-    `forward(x)` signature untouched rather than threading an unused
-    `cat` arg through every model_fn in the codebase."""
+    `wants_category = True` class attribute (none in this release; kept so
+    the trainer stays compatible with such generators)."""
     if getattr(unwrap(G), "wants_category", False):
         return G(inp, batch["is_balloon"].to(device, non_blocking=True))
     return G(inp)

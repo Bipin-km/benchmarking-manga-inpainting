@@ -349,11 +349,8 @@ class Manga109Dataset(Dataset):
             "image": img,
             "mask": mask,
             "masked_image": masked,
-            # Axis B2 (real balloon/object-semantic mask) vs everything
-            # else (procedural brush-stroke or Perlin) -- the
-            # foreground/background category signal for LCG-lite
-            # (mangainpaint/model_lcg.py). Harmless extra field for every other
-            # generator (unused unless `wants_category=True`).
+            # 1 if a real balloon/object mask was applied, else 0. Used only by
+            # generators with `wants_category=True` (none in this release).
             "is_balloon": torch.tensor(1.0 if applied_balloon else 0.0),
             "model_input": torch.cat([masked, mask], 0),
         }

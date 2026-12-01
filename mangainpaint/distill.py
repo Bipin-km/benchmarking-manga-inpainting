@@ -2,14 +2,12 @@
 Teacher->student distillation from the fine-tuned LaMa transfer model into
 the slim FFC-ResNet student (mangainpaint/model_lama_slim.py).
 
-Why this is a NEW hypothesis and not an already-closed-out one: an earlier
-attempt to "distill from LaMa" was closed out because **zero-shot
-big-lama collapses to near-blank white on manga** -- a useless teacher
-(see paper §6.2). That objection doesn't apply to the *manga-fine-tuned*
-LaMa teacher used here, which is the best content reconstructor in the
-project on the real brush task (see paper's results table, "Fine-tuned
-LaMa" row -- wins every metric and every ink-density stratum). Distilling
-THAT is a different experiment entirely.
+The teacher is the *manga-fine-tuned* LaMa, the best structural
+reconstructor in the repository on the brush task (highest EdgeF1 and PSNR).
+Note: zero-shot Big-LaMa is NOT a collapsed model on manga once it is fed its
+own input convention (black-filled holes); see `evaluate.py whitefill`.
+An earlier version of this docstring said otherwise, based on a run that fed
+it white-filled holes.
 
 And it is the on-thesis one: big-lama is good at completing complex shapes
 because it saw millions of images -- exactly the thing 6,788 manga pages
@@ -73,7 +71,6 @@ import sys
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from omegaconf import OmegaConf
 
 _LAMA_ROOT = os.path.join(os.path.dirname(__file__), "..", "external", "lama")
 if _LAMA_ROOT not in sys.path:

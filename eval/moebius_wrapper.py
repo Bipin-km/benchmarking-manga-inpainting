@@ -2,9 +2,10 @@
 Moebius (Duan et al., ECCV 2026, arXiv:2606.19195) zero-shot inpainting
 wrapper, in the same `forward(x)` contract every other generator in this
 codebase uses (x=[B,2,H,W]: 1-channel masked grayscale in [-1,1] plus a
-1-channel hole mask, output [B,1,H,W] in [-1,1]) so `mangainpaint.trainer
-.evaluate` scores it with no new metric code, mirroring
-`eval_sd15_zeroshot.py`'s `DiffusionZeroShotG` for the SD1.5 baseline.
+1-channel hole mask, output [B,1,H,W] in [-1,1]) so eval/evaluate.py runs it
+like every other model (`run native_test moebius`, first 150 crops), mirroring
+`eval_sd15_zeroshot.py`'s `DiffusionZeroShotG`. Every call reseeds with the
+same fixed seed (42).
 
 Requires Moebius's own inference code (not shipped here -- it is a
 separate research codebase with its own pinned dependency stack that
@@ -19,9 +20,8 @@ own repo does not bundle one, and `weight/Moebius/pretrained/` from
 
 Fixed-resolution architecture: Moebius's attention block condenses spatial
 context into fixed-size linear matrices tied to its trained 512px / 64x64-
-latent geometry, so it is run at native 512px and resized back to this
-project's 384px for scoring, the same pattern `DiffusionZeroShotG` uses for
-SD1.5.
+latent geometry, so inputs are resized to 512px and outputs back to the input
+size; on the native protocol the crops are already 512px.
 """
 import os
 import sys

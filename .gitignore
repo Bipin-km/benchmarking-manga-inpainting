@@ -6,11 +6,26 @@ checkpoints/
 pretrained/
 Manga109s/
 Manga109_segmentation/
+Manga109*/
+
 
 # third-party source fetched at setup time, not vendored:
 # external/lama is a clone of advimman/lama (provides `saicinpainting`),
 # and external/lama/big-lama is its 392MB pretrained checkpoint. See README.
 external/
+
+# evaluation outputs: model outputs equal Manga109-s pixels outside the hole,
+# so they must never be committed
+eval/outputs/
+eval/results_*.json
+eval/perrow_*.npz
+eval/review_checks.json
+outputs/
+*.npz
+!protocol/*.npz
+*.png
+*.jpg
+*.jpeg
 
 # outputs
 vis/

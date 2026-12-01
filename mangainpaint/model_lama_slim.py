@@ -153,10 +153,10 @@ def _load_teacher_sd(src=None, ckpt_dir=None):
     **Prefer the fine-tuned source.** Verified locally: slicing raw big-lama
     gives a WORSE step-0 hole-L1 than random init (0.959 vs 0.856) -- but
     that test can't tell "the slicing destroyed the function" apart from
-    "raw big-lama is a bad zero-shot manga model," which this project already
-    established independently (it collapses to near-blank white on manga).
-    A manga-fine-tuned LaMa has none of that problem and is architecturally
-    identical, so it is the strictly better thing to slice.
+    "raw big-lama was fed an input convention it was not trained on" (this
+    repository fills holes white; LaMa expects black). A manga-fine-tuned LaMa
+    has already adapted to this repository's convention and is architecturally
+    identical, so it is the safer thing to slice.
     """
     if src is None:
         ckpt = torch.load(os.path.join(ckpt_dir or _CKPT_DIR, "models", "best.ckpt"),

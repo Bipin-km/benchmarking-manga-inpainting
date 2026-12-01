@@ -29,15 +29,9 @@ SCREENVAE_WEIGHTS = os.path.join(HERE, "pretrained", "screenvae", "ScreenVAE")
 PCONV_ROOT = os.path.join(HERE, "..", "recipes")
 
 ARCH_NAMES = ("vanilla", "attn_noffc", "uffc", "lama", "pconv",
-              # Slim distillation students (S1 family): S1, S1-attn's own
-              # variant below, S2, S3, C1 (narrower ngf), and the S2-GN/
-              # S2-VAE distillation-signal ablations all share this one
-              # architecture class -- they differ only in training signal,
-              # not in generator shape.
-              "lama_slim", "lama_slim_attn",
-              # C2: narrow FFC + one bottleneck linear-attention pass,
-              # distilled. See model_lama_slim_fus.py.
-              "lama_slim_fus")
+              # Slim students S1 and S2 (same architecture, differ only in
+              # the distillation loss).
+              "lama_slim")
 
 
 class PConvWrapper(nn.Module):
@@ -107,17 +101,6 @@ def build_generator(arch, cfg, device):
         # same reasoning as LamaTransferG's freeze_up_to note above.
         G = LamaSlimG(ngf=cfg.get("ngf", 32), n_blocks=cfg.get("n_blocks", 12),
                      init_mode="random", expose_bottleneck=False, use_screenvae_hint=False)
-    elif arch == "lama_slim_fus":
-        from mangainpaint.model_lama_slim_fus import LamaSlimFusG
-        # ngf/n_blocks read from the saved cfg (the compact runs put them
-        # there, unlike S1/S2/S3 which happened to match the ngf=32 default).
-        G = LamaSlimFusG(ngf=cfg.get("ngf", 20), n_blocks=cfg.get("n_blocks", 12),
-                        linattn_heads=cfg.get("linattn_heads", 4),
-                        init_mode="random", expose_bottleneck=False,
-                        use_screenvae_hint=False)
-    elif arch == "lama_slim_attn":
-        from mangainpaint.model_lama_slim_attn import LamaSlimAttnG
-        G = LamaSlimAttnG(expose_bottleneck=False)
     else:
         raise ValueError(f"unknown arch {arch!r}, expected one of {ARCH_NAMES}")
     return G.to(device)

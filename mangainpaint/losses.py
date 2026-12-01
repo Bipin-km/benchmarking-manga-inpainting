@@ -1,6 +1,5 @@
 """Loss functions, shared by every training run."""
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
 
 

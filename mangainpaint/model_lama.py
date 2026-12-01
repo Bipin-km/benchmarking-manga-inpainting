@@ -33,9 +33,16 @@ class LamaTransferG(nn.Module):
     FFC block, 3 downsample blocks, first 11 of 18 FFC-ResNet blocks),
     leaving the last 7 resnet blocks + upsample + output head trainable
     (~39.6% of params) -- a defensible first-run default, not re-tuned.
-    Full fine-tuning (`freeze_up_to=0`) is what the paper actually reports
-    (see §6.2); this partial-freeze default is kept as the class default
-    for backward compatibility with earlier recipes.
+    Full fine-tuning (`freeze_up_to=0`) is what the paper actually reports;
+    this partial-freeze default is kept as the class default for backward
+    compatibility with earlier recipes.
+
+    Hole convention: this repository's datasets fill holes with white (1.0 in
+    [-1, 1]); pretrained Big-LaMa expects black (0 in [0, 1]). Fine-tuning
+    adapts to the white convention. For zero-shot use, build the input with
+    `hole_fill="black"` (see `eval/evaluate.py whitefill`). Partial-freeze runs
+    keep early layers fixed while they see white holes, so freeze-depth
+    comparisons made under the white convention are confounded with it.
     """
 
     def __init__(self, freeze_up_to=16):
