@@ -8,12 +8,6 @@ The benchmark compares inpainting models on held-out Manga109-s images at their
 native resolution, with frozen brush masks, edge-based and hole-region perceptual
 metrics, paired statistics, and a replication on the validation split.
 
-> **Correction (2026-11-24).** An earlier version of this repository, titled
-> "Pretraining Is Not Enough", reported that zero-shot Big-LaMa collapses on manga
-> (EdgeF1 0.100). That evaluation fed LaMa white-filled holes; LaMa is trained with
-> holes set to zero. With its own convention it is one of the strongest models in
-> the benchmark. The earlier headline claim was wrong and has been withdrawn.
-
 ## Authors
 
 **Bipin Kumar Marasini** · **Nitesh Kumar Sah** · **Ramesh Kathayat** ·
