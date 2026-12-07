@@ -96,6 +96,8 @@ artist.
 ## Setup
 
 ```bash
+git clone https://github.com/Bipin-km/benchmarking-manga-inpainting.git
+cd benchmarking-manga-inpainting
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-eval.txt && pip install -e .
 git clone https://github.com/advimman/lama.git external/lama
